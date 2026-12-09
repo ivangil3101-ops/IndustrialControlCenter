@@ -640,16 +640,23 @@
 
     /* ICC home — preserve the original cursor beam and data trails. */
     html, body { background: #020b15; }
-    .app-frame { aspect-ratio: 16 / 9; max-width: calc(100vh * 16 / 9); }
+    .app-frame {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
+      aspect-ratio: auto;
+    }
     .fondo-svg { object-fit: cover; filter: brightness(.73); }
-    .core-anchor { top: 43%; transform: translate(-50%, -50%); width: 29%; }
+    .core-anchor { top: 43%; transform: translate(-50%, -50%); width: min(29%, 51.56vh); }
     #coreSvg { object-fit: contain; animation: iccPulse 4s ease-in-out infinite; }
     @keyframes iccPulse {
       0%,100% { filter: drop-shadow(0 0 8px rgba(0,220,255,.24)); }
       50% { filter: drop-shadow(0 0 19px rgba(0,220,255,.53)); }
     }
     .powerapps-link, .powerbi-link, .grafana-link {
-      width: 20%; padding: 1.2% 1%; border: 1px solid transparent;
+      width: min(20%, 35.56vh); padding: min(1.2vw, 2.13vh) min(1vw, 1.78vh); border: 1px solid transparent;
       border-radius: 9px; background: transparent; box-shadow: none;
     }
     .powerapps-link img, .powerbi-link img, .grafana-link img {
@@ -657,7 +664,7 @@
     }
     .powerapps-link { top: 48%; left: 18%; }
     .powerbi-link { top: 48%; left: 82%; }
-    .grafana-link { top: 81%; left: 50%; width: 13%; }
+    .grafana-link { top: 81%; left: 50%; width: min(13%, 23.11vh); }
     .powerapps-link:focus-visible, .powerbi-link:focus-visible, .grafana-link:focus-visible { outline: 2px solid #70eeff; outline-offset: 4px; }
     .icc-signature { padding: .55em .8em; background: rgba(2,15,27,.84); border-radius: 5px; font-size: clamp(10px, 1vw, 18px); }
     @media (prefers-reduced-motion: reduce) { .data-trail, #coreSvg, .cursor-beam-layer * { animation: none !important; } .cursor-beam-layer { display:none; } }
